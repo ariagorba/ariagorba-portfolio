@@ -10,28 +10,70 @@
 
 /* Hero Section */
 .heroSection {
-  padding-top: 4.5rem; /* 72px */
-  padding-bottom: 4.5rem;
-  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem; /* 32px */
+  padding-top: 4rem; /* 64px */
+  padding-bottom: 4rem; /* 64px */
+  max-width: 1080px;
+  margin: 0 auto;
+  text-align: center;
 }
 
 .heroTitle {
-  font-family: var(--font-serif);
-  font-size: var(--text-display);
+  font-family: var(--font-parkinsans), "Parkinsans", var(--font-heading), sans-serif;
+  font-size: clamp(2.25rem, 1.5rem + 2.75vw, 4rem); /* 36px -> 64px */
   font-weight: 700;
-  line-height: var(--lh-display);
+  line-height: 1.125; /* 72px at 64px */
   letter-spacing: -0.02em;
-  color: var(--text-dark-1);
-  margin-bottom: var(--space-display);
+  color: #0e0f11;
+  margin-bottom: 0;
+  max-width: 1080px;
+  width: 100%;
 }
 
 .heroBio {
-  font-family: var(--font-body);
+  font-family: var(--font-geist), "Geist", var(--font-body), sans-serif;
   font-size: 1.25rem; /* 20px */
   font-weight: 400;
-  line-height: 1.5;
-  color: var(--text-dark-2);
-  max-width: 1200px;
+  line-height: 1.5; /* 30px */
+  color: #292c33;
+  max-width: 1080px;
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.heroAction {
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0; /* 16px */
+  width: 100%;
+}
+
+.scrollMoreBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem; /* 12px */
+  padding: 0.75rem 1rem; /* 12px 16px */
+  border-radius: 0.75rem; /* 12px */
+  font-family: var(--font-geist), "Geist", var(--font-body), sans-serif;
+  font-size: 1.25rem; /* 20px */
+  font-weight: 400;
+  line-height: 1.5; /* 30px */
+  color: #008be7;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.scrollMoreBtn:hover {
+  background-color: rgba(0, 139, 231, 0.06);
+  transform: translateY(2px);
+}
+
+.scrollMoreIcon {
+  flex-shrink: 0;
 }
 
 .mobileHeroLinks {
@@ -101,16 +143,113 @@
   gap: 1.5rem; /* 24px in Figma */
 }
 
-/* Case Studies & Design Portfolio Section */
-.caseStudiesSection {
-  margin-top: 2rem;
-  padding-bottom: 4.5rem;
+/* About & Skills Section */
+.aboutSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* 24px */
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 4rem 0; /* 64px */
 }
 
-.caseStudiesGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+.separator {
+  width: 100%;
+  padding: 0.5rem 0; /* 8px */
+}
+
+.separatorLine {
+  border: none;
+  height: 1px;
+  background-color: #b4b6bb;
+  width: 100%;
+}
+
+.aboutHeading {
+  font-family: var(--font-parkinsans), "Parkinsans", var(--font-heading), sans-serif;
+  font-size: clamp(2rem, 1.5rem + 1.5vw, 3rem); /* 32px -> 48px */
+  font-weight: 600;
+  line-height: 1.083; /* 52px at 48px */
+  color: #0e0f11;
+  margin: 0;
+}
+
+.aboutGrid {
+  display: flex;
+  align-items: flex-start;
   gap: 1.5rem; /* 24px */
+  width: 100%;
+}
+
+.aboutTextCol {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* 24px */
+}
+
+.aboutBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; /* 16px */
+}
+
+.aboutSubheading {
+  font-family: var(--font-parkinsans), "Parkinsans", var(--font-heading), sans-serif;
+  font-size: 1.25rem; /* 20px */
+  font-weight: 500;
+  line-height: 1.2; /* 24px */
+  color: #292c33;
+  margin: 0;
+}
+
+.aboutList {
+  font-family: var(--font-geist), "Geist", var(--font-body), sans-serif;
+  font-size: 1rem; /* 16px */
+  font-weight: 400;
+  line-height: 1.5; /* 24px */
+  color: #292c33;
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.aboutImageWrap {
+  width: 360px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.aboutImage {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.skillsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem; /* 12px */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.skillTag {
+  font-family: var(--font-geist), "Geist", var(--font-body), sans-serif;
+  font-size: 1rem; /* 16px */
+  font-weight: 400;
+  line-height: 1.5; /* 24px */
+  color: #292c33;
+  background-color: #ffffff;
+  border: 1px solid #dadbdd;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem; /* 8px 12px */
 }
 
 /* Mobile responsive styles */
@@ -122,6 +261,7 @@
   .heroSection {
     padding-top: 2.5rem;
     padding-bottom: 1.5rem;
+    gap: 1.5rem;
   }
 
   .heroBio {
@@ -129,8 +269,13 @@
     line-height: 1.5;
   }
 
+  .scrollMoreBtn {
+    font-size: 1rem;
+  }
+
   .mobileHeroLinks {
     display: flex;
+    justify-content: center;
   }
 
   .worksSection {
@@ -138,9 +283,17 @@
     padding-bottom: 2rem;
   }
 
-  .caseStudiesSection {
-    margin-top: 2rem;
-    padding-bottom: 3.5rem;
+  .aboutSection {
+    padding: 2.5rem 0;
+  }
+
+  .aboutGrid {
+    flex-direction: column-reverse;
+  }
+
+  .aboutImageWrap {
+    width: 100%;
+    max-width: 360px;
   }
 
   .sectionTitle {
@@ -158,11 +311,6 @@
   }
 
   .projectGrid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .caseStudiesGrid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }

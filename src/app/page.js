@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import ProjectCard from "@/components/ProjectCard";
-import CaseStudyCard from "@/components/CaseStudyCard";
 import Footer from "@/components/Footer";
 import styles from "./page.module.css";
 
@@ -47,71 +47,78 @@ const selectedWorks = [
   },
 ];
 
-const caseStudies = [
-  {
-    id: "cakap",
-    title: "Cakap Upskill",
-    badgeText: "PDF",
-    badgeVariant: "pdf",
-    description:
-      "Cakap, an edutech platform, wanted to increase the numbers of active students and the attendance rate of webinars.",
-    ctaText: "Read more →",
-    imageSrc: "/assets/images/case-studies/cakap-upskill.png",
-    imageAlt: "Cakap Upskill case study preview",
-    href: "https://drive.google.com/file/d/1Wyl3utuESjcYwiuIXZwwg_IzUDQa63Ex/view?usp=sharing",
-  },
-  {
-    id: "surplus",
-    title: "Surplus App",
-    badgeText: "PDF",
-    badgeVariant: "pdf",
-    description:
-      "Surplus wanted to scale their business by increasing successful transaction rate of their active users each month.",
-    ctaText: "Read more →",
-    imageSrc: "/assets/images/case-studies/surplus-app.png",
-    imageAlt: "Surplus App case study preview",
-    href: "https://drive.google.com/file/d/1dimybBXESxJsyZXyFH8eQrXoNA3u-5jW/view?usp=sharing",
-  },
-  {
-    id: "pasmoku",
-    title: "Otoraja Pasmoku",
-    badgeText: "PDF",
-    badgeVariant: "pdf",
-    description:
-      "Otoraja wanted to expand into used-motorcycle online market and needed an MVP to validate the business model.",
-    ctaText: "Read more →",
-    imageSrc: "/assets/images/case-studies/otoraja-pasmoku.png",
-    imageAlt: "Otoraja Pasmoku case study preview",
-    href: "https://drive.google.com/file/d/1miYjQQ7ZObS3lmvb0JQhG6lS99BVJgB7/view?usp=sharing",
-  },
-  {
-    id: "behance",
-    title: "Design Portfolio",
-    badgeText: "LINK",
-    badgeVariant: "link",
-    description:
-      "View some of my UI design explorations and older portfolio from my advertising agency days that I’ve uploaded to Behance.",
-    ctaText: "See it on Behance →",
-    imageSrc: null,
-    imageAlt: null,
-    href: "https://www.behance.net/ariagorba",
-  },
+const skills = [
+  "UI/UX Design",
+  "UX Writing",
+  "Design System",
+  "Prototyping",
+  "UX Research",
+  "User Interview",
+  "Usability Testing",
+  "Design Thinking",
+  "Information Architecture",
+  "HTML",
+  "CSS",
+  "SQL",
+  "Logo & Brand Identity",
+  "Product Management",
+  "Project Management",
 ];
 
 export default function Home() {
   return (
-    <div className={styles.main}>
+    <div id="top" className={styles.main}>
       <Navbar />
 
       <main className={styles.contentWrapper}>
         {/* Hero Section */}
         <section className={styles.heroSection} aria-labelledby="hero-title">
           <h1 id="hero-title" className={styles.heroTitle}>
-            I’m a Product Designer who Aims for Adoption
+            I Create Design That Moves Products Forward
           </h1>
           <p className={styles.heroBio}>
-            “Shipped is good. Used by people is 100x better.” That&apos;s my mantra. I design product and UX through research, product thinking, and judgement based on 9 years in tech and 12 in advertising.
+            I’ve lead design projects as Product/UX Designer while stepping in as a PM. I prioritize on what really matters to move the needle, while creating experiences that people enjoy using again and again.
           </p>
+
+          <div className={styles.heroAction}>
+            <a href="#selected-works" className={styles.scrollMoreBtn}>
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                className={styles.scrollMoreIcon}
+              >
+                <path
+                  d="M6 9L12 15L18 9"
+                  stroke="#8F9299"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span>Scroll for More</span>
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                className={styles.scrollMoreIcon}
+              >
+                <path
+                  d="M6 9L12 15L18 9"
+                  stroke="#8F9299"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
 
           {/* Mobile-only quick links under hero */}
           <div className={styles.mobileHeroLinks}>
@@ -136,7 +143,11 @@ export default function Home() {
         </section>
 
         {/* Selected Works Section */}
-        <section className={styles.worksSection} aria-labelledby="works-title">
+        <section
+          id="selected-works"
+          className={styles.worksSection}
+          aria-labelledby="works-title"
+        >
           <h2 id="works-title" className={styles.sectionTitle}>
             Selected Works
           </h2>
@@ -155,31 +166,159 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Case Studies & Design Portfolio Section */}
-        <section
-          className={styles.caseStudiesSection}
-          aria-labelledby="case-studies-title"
-        >
-          <h2 id="case-studies-title" className={styles.sectionTitle}>
-            Case Studies &amp; Design Portfolio
+        {/* About & Skills Section */}
+        <section className={styles.aboutSection} aria-labelledby="about-title">
+          <div className={styles.separator}>
+            <hr className={styles.separatorLine} />
+          </div>
+
+          <h2 id="about-title" className={styles.aboutHeading}>
+            About
           </h2>
-          <p className={styles.sectionSubtitle}>
-            The following case studies showcase how I approach product design projects with my original thinking. They were real project and design challenge that I did before the AI era.
-          </p>
-          <div className={styles.caseStudiesGrid}>
-            {caseStudies.map((study) => (
-              <CaseStudyCard
-                key={study.id}
-                title={study.title}
-                badgeText={study.badgeText}
-                badgeVariant={study.badgeVariant}
-                description={study.description}
-                ctaText={study.ctaText}
-                imageSrc={study.imageSrc}
-                imageAlt={study.imageAlt}
-                href={study.href}
+
+          <div className={styles.aboutGrid}>
+            <div className={styles.aboutTextCol}>
+              <div className={styles.aboutBlock}>
+                <h3 className={styles.aboutSubheading}>What I do</h3>
+                <ul className={styles.aboutList}>
+                  <li>
+                    I do UI &amp; UX design, create and maintain design systems,
+                    and brand / logo design, to name a few
+                  </li>
+                  <li>
+                    I combine modern design tools with past working experiences
+                    to design solutions that are based on data and personal
+                    judgement.
+                  </li>
+                  <li>
+                    Now with the availability of AI tools, I’m transitioning from
+                    designing only in Figma into building in codes in hope to
+                    reduce development frictions.
+                  </li>
+                </ul>
+              </div>
+
+              <div className={styles.aboutBlock}>
+                <h3 className={styles.aboutSubheading}>
+                  What’s it like working with me
+                </h3>
+                <ul className={styles.aboutList}>
+                  <li>
+                    I value smooth collaboration greatly, so I prioritize clarity
+                    over pure speed, though both are important. This mindset was
+                    influenced by Yamaha Motor Corp. Japan, one of the companies
+                    behind Otoraja where I had my most impactful work to date.
+                  </li>
+                  <li>
+                    Past managers and colleagues had suggested me to be a
+                    Product Manager. When I asked, they said it’s because I
+                    think like one.
+                  </li>
+                </ul>
+              </div>
+
+              <div className={styles.aboutBlock}>
+                <h3 className={styles.aboutSubheading}>
+                  Background and accolades
+                </h3>
+                <ul className={styles.aboutList}>
+                  <li>
+                    Product / UX Designer with 9+ y.o.e. designing UI and UX for
+                    web and mobile based products, both B2B and B2C, and complex
+                    and regulated systems (e.g., ERP, Fintech).
+                  </li>
+                  <li>
+                    Won 2 bronze awards and a short list In my past career as
+                    Art Director at advertising agencies (12 y.o.e.).
+                  </li>
+                </ul>
+              </div>
+
+              <div className={styles.aboutBlock}>
+                <h3 className={styles.aboutSubheading}>Other</h3>
+                <ul className={styles.aboutList}>
+                  <li>
+                    <strong>Languages:</strong> Indonesian and English
+                  </li>
+                  <li>
+                    <strong>Current tools:</strong> Figma, Antigravity / Claude
+                    (or any popular AI agent), Github, Storybook, Affinity
+                    Designer, Adobe Illustrator, Adobe Photoshop, Canva, and
+                    more.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className={styles.aboutImageWrap}>
+              <Image
+                src="/assets/images/about-aria.png"
+                alt="Aria Gorba"
+                width={360}
+                height={320}
+                className={styles.aboutImage}
               />
+            </div>
+          </div>
+
+          <div className={styles.separator}>
+            <hr className={styles.separatorLine} />
+          </div>
+
+          <h2 id="skills-title" className={styles.aboutHeading}>
+            Skills
+          </h2>
+
+          <ul className={styles.skillsList} aria-label="Skills">
+            {skills.map((skill) => (
+              <li key={skill} className={styles.skillTag}>
+                {skill}
+              </li>
             ))}
+          </ul>
+
+          <div className={styles.separator}>
+            <hr className={styles.separatorLine} />
+          </div>
+
+          <div className={styles.heroAction}>
+            <a href="#top" className={styles.scrollMoreBtn}>
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                className={styles.scrollMoreIcon}
+              >
+                <path
+                  d="M12 15V2M9 5L12 2L15 5M12 22C11.4696 22 10.9609 21.7893 10.5858 21.4142C10.2107 21.0391 10 20.5304 10 20C10 19.4696 10.2107 18.9609 10.5858 18.5858C10.9609 18.2107 11.4696 18 12 18C12.5304 18 13.0391 18.2107 13.4142 18.5858C13.7893 18.9609 14 19.4696 14 20C14 20.5304 13.7893 21.0391 13.4142 21.4142C13.0391 21.7893 12.5304 22 12 22Z"
+                  stroke="#8F9299"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span>Back to Top</span>
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                className={styles.scrollMoreIcon}
+              >
+                <path
+                  d="M12 15V2M9 5L12 2L15 5M12 22C11.4696 22 10.9609 21.7893 10.5858 21.4142C10.2107 21.0391 10 20.5304 10 20C10 19.4696 10.2107 18.9609 10.5858 18.5858C10.9609 18.2107 11.4696 18 12 18C12.5304 18 13.0391 18.2107 13.4142 18.5858C13.7893 18.9609 14 19.4696 14 20C14 20.5304 13.7893 21.0391 13.4142 21.4142C13.0391 21.7893 12.5304 22 12 22Z"
+                  stroke="#8F9299"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
           </div>
         </section>
       </main>
