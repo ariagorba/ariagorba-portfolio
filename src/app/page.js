@@ -48,19 +48,19 @@ const selectedWorks = [
 ];
 
 const skills = [
+  "Design Thinking",
+  "Information Architecture",
   "UI/UX Design",
-  "UX Writing",
   "Design System",
   "Prototyping",
+  "UX Writing",
   "UX Research",
   "User Interview",
   "Usability Testing",
-  "Design Thinking",
-  "Information Architecture",
   "HTML",
   "CSS",
   "SQL",
-  "Logo & Brand Identity",
+  "Brand Identity",
   "Product Management",
   "Project Management",
 ];
@@ -74,56 +74,53 @@ export default function Home() {
         {/* Hero Section */}
         <section className={styles.heroSection} aria-labelledby="hero-title">
           <h1 id="hero-title" className={styles.heroTitle}>
-            I Create Design That Moves Products Forward
+            Product Designer for fintech with B2C &amp; B2B products.
           </h1>
           <p className={styles.heroBio}>
-            I’ve lead design projects as Product/UX Designer while stepping in as a PM. I prioritize on what really matters to move the needle, while creating experiences that people enjoy using again and again.
+            I design data-heavy and regulatory-compliance flows, making daunting steps feel lighter and time-consuming processes objectively faster.
           </p>
 
           <div className={styles.heroAction}>
-            <a href="#selected-works" className={styles.scrollMoreBtn}>
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-                className={styles.scrollMoreIcon}
-              >
-                <path
-                  d="M6 9L12 15L18 9"
-                  stroke="#8F9299"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <span>Scroll for More</span>
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-                className={styles.scrollMoreIcon}
-              >
-                <path
-                  d="M6 9L12 15L18 9"
-                  stroke="#8F9299"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+            <a
+              href="mailto:aria.hamdani@gmail.com"
+              className={styles.heroPrimaryBtn}
+            >
+              Get in touch
+            </a>
+
+            <a href="#selected-works" className={styles.heroSecondaryAction}>
+              <span>or scroll for more</span>
+              <span className={styles.heroSecondaryIconWrap} aria-hidden="true">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M19 13.5L15.5 17L12 13.5"
+                    stroke="#444955"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M15.5 17V11C15.5 9.93913 15.0786 8.92172 14.3284 8.17157C13.5783 7.42143 12.5609 7 11.5 7H4.5"
+                    stroke="#444955"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
             </a>
           </div>
 
           {/* Mobile-only quick links under hero */}
           <div className={styles.mobileHeroLinks}>
             <a
-              href="https://drive.google.com/file/d/1mOGXTQB39a7khsPETLnnNkf3TtilSRm7/view?usp=drive_link"
+              href="https://drive.google.com/file/d/10bj6u-NLHLP3hMAq1hjMBmUrHdskXyrz/view?usp=drive_link"
               className={styles.mobileLink}
               target="_blank"
               rel="noopener noreferrer"
@@ -168,51 +165,34 @@ export default function Home() {
 
         {/* About & Skills Section */}
         <section className={styles.aboutSection} aria-labelledby="about-title">
-          <div className={styles.separator}>
-            <hr className={styles.separatorLine} />
+          <div className={styles.aboutHeadingWrap}>
+            <h2 id="about-title" className={styles.aboutHeading}>
+              About
+            </h2>
           </div>
 
-          <h2 id="about-title" className={styles.aboutHeading}>
-            About
-          </h2>
-
           <div className={styles.aboutGrid}>
+            <div className={styles.aboutImageWrap}>
+              <Image
+                src="/assets/images/about-aria.png"
+                alt="Aria Gorba"
+                width={300}
+                height={200}
+                className={styles.aboutImage}
+              />
+            </div>
+
             <div className={styles.aboutTextCol}>
               <div className={styles.aboutBlock}>
                 <h3 className={styles.aboutSubheading}>What I do</h3>
                 <ul className={styles.aboutList}>
                   <li>
-                    I do UI &amp; UX design, create and maintain design systems,
-                    and brand / logo design, to name a few
+                    I mainly do UI/UX design, design systems, and brand
+                    identity.
                   </li>
                   <li>
-                    I combine modern design tools with past working experiences
-                    to design solutions that are based on data and personal
-                    judgement.
-                  </li>
-                  <li>
-                    Now with the availability of AI tools, I’m transitioning from
-                    designing only in Figma into building in codes in hope to
-                    reduce development frictions.
-                  </li>
-                </ul>
-              </div>
-
-              <div className={styles.aboutBlock}>
-                <h3 className={styles.aboutSubheading}>
-                  What’s it like working with me
-                </h3>
-                <ul className={styles.aboutList}>
-                  <li>
-                    I value smooth collaboration greatly, so I prioritize clarity
-                    over pure speed, though both are important. This mindset was
-                    influenced by Yamaha Motor Corp. Japan, one of the companies
-                    behind Otoraja where I had my most impactful work to date.
-                  </li>
-                  <li>
-                    Past managers and colleagues had suggested me to be a
-                    Product Manager. When I asked, they said it’s because I
-                    think like one.
+                    I can step in to Product Manager role when needed. I’ve done
+                    it on multiple occasions.
                   </li>
                 </ul>
               </div>
@@ -222,67 +202,75 @@ export default function Home() {
                   Background and accolades
                 </h3>
                 <ul className={styles.aboutList}>
+                  <li>UI/UX Designer with since 2017 at various startups.</li>
                   <li>
-                    Product / UX Designer with 9+ y.o.e. designing UI and UX for
-                    web and mobile based products, both B2B and B2C, and complex
-                    and regulated systems (e.g., ERP, Fintech).
+                    Art Director since 2005 at traditional ad agencies and
+                    digital agencies.
                   </li>
                   <li>
-                    Won 2 bronze awards and a short list In my past career as
-                    Art Director at advertising agencies (12 y.o.e.).
-                  </li>
-                </ul>
-              </div>
-
-              <div className={styles.aboutBlock}>
-                <h3 className={styles.aboutSubheading}>Other</h3>
-                <ul className={styles.aboutList}>
-                  <li>
-                    <strong>Languages:</strong> Indonesian and English
-                  </li>
-                  <li>
-                    <strong>Current tools:</strong> Figma, Antigravity / Claude
-                    (or any popular AI agent), Github, Storybook, Affinity
-                    Designer, Adobe Illustrator, Adobe Photoshop, Canva, and
-                    more.
+                    Won 2 bronze awards for an interactive billboard project and
+                    a short list for a digital campaign.
                   </li>
                 </ul>
               </div>
             </div>
-
-            <div className={styles.aboutImageWrap}>
-              <Image
-                src="/assets/images/about-aria.png"
-                alt="Aria Gorba"
-                width={360}
-                height={320}
-                className={styles.aboutImage}
-              />
-            </div>
           </div>
 
-          <div className={styles.separator}>
-            <hr className={styles.separatorLine} />
-          </div>
-
-          <h2 id="skills-title" className={styles.aboutHeading}>
-            Skills
-          </h2>
-
-          <ul className={styles.skillsList} aria-label="Skills">
-            {skills.map((skill) => (
-              <li key={skill} className={styles.skillTag}>
-                {skill}
+          <div className={styles.aboutBlock}>
+            <h3 className={styles.aboutSubheading}>
+              What’s it like working with me
+            </h3>
+            <ul className={styles.aboutList}>
+              <li>
+                I value smooth collaboration and clear communication. I believe
+                everyone on the team should understand what we&apos;re working
+                towards and why. This mindset was influenced by Yamaha Motor
+                Corp. Japan, one of the companies behind Otoraja, where I did
+                some of my most impactful work.
               </li>
-            ))}
-          </ul>
+              <li>
+                I put understanding users first, then connect it to the business
+                goals. I take technical possibilities into account when I
+                design, which is why past managers and colleagues often saw me
+                as someone who thinks like a Product Manager.
+              </li>
+            </ul>
+          </div>
+
+          <div className={styles.aboutBlock}>
+            <h3 className={styles.aboutSubheading}>Other</h3>
+            <ul className={styles.aboutList}>
+              <li>
+                <strong>Language</strong>: Indonesian (native), English
+              </li>
+              <li>
+                <strong>Current tools:</strong> Figma, Antigravity / Claude (or
+                any popular AI agent), Github, Storybook, Affinity Designer,
+                Adobe Illustrator, Adobe Photoshop, Canva, and more.
+              </li>
+            </ul>
+          </div>
+
+          <div className={styles.aboutBlock}>
+            <h3 id="skills-title" className={styles.aboutSubheading}>
+              Skills
+            </h3>
+            <ul className={styles.skillsList} aria-label="Skills">
+              {skills.map((skill) => (
+                <li key={skill} className={styles.skillTag}>
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <div className={styles.separator}>
             <hr className={styles.separatorLine} />
           </div>
 
-          <div className={styles.heroAction}>
-            <a href="#top" className={styles.scrollMoreBtn}>
+          <div className={styles.backToTopAction}>
+            <a href="#top" className={styles.backToTopBtn}>
+              <span>Back to top</span>
               <svg
                 width="24"
                 height="24"
@@ -293,26 +281,15 @@ export default function Home() {
                 className={styles.scrollMoreIcon}
               >
                 <path
-                  d="M12 15V2M9 5L12 2L15 5M12 22C11.4696 22 10.9609 21.7893 10.5858 21.4142C10.2107 21.0391 10 20.5304 10 20C10 19.4696 10.2107 18.9609 10.5858 18.5858C10.9609 18.2107 11.4696 18 12 18C12.5304 18 13.0391 18.2107 13.4142 18.5858C13.7893 18.9609 14 19.4696 14 20C14 20.5304 13.7893 21.0391 13.4142 21.4142C13.0391 21.7893 12.5304 22 12 22Z"
-                  stroke="#8F9299"
+                  d="M19 10.5L15.5 7L12 10.5"
+                  stroke="#444955"
                   strokeWidth="1.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-              </svg>
-              <span>Back to Top</span>
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-                className={styles.scrollMoreIcon}
-              >
                 <path
-                  d="M12 15V2M9 5L12 2L15 5M12 22C11.4696 22 10.9609 21.7893 10.5858 21.4142C10.2107 21.0391 10 20.5304 10 20C10 19.4696 10.2107 18.9609 10.5858 18.5858C10.9609 18.2107 11.4696 18 12 18C12.5304 18 13.0391 18.2107 13.4142 18.5858C13.7893 18.9609 14 19.4696 14 20C14 20.5304 13.7893 21.0391 13.4142 21.4142C13.0391 21.7893 12.5304 22 12 22Z"
-                  stroke="#8F9299"
+                  d="M15.5 7V13C15.5 14.0609 15.0786 15.0783 14.3284 15.8284C13.5783 16.5786 12.5609 17 11.5 17H4.5"
+                  stroke="#444955"
                   strokeWidth="1.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"

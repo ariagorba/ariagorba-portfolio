@@ -1,9 +1,39 @@
 import styles from "./Footer.module.css";
 
-const footerLinks = [
+const credentialsLinks = [
+  {
+    label: "Email me",
+    href: "mailto:aria.hamdani@gmail.com",
+    external: false,
+    icon: (
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        className={styles.linkIcon}
+      >
+        <path
+          d="M7 9L12 12.5L17 9"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M2 17V7C2 6.46957 2.21071 5.96086 2.58579 5.58579C2.96086 5.21071 3.46957 5 4 5H20C20.5304 5 21.0391 5.21071 21.4142 5.58579C21.7893 5.96086 22 6.46957 22 7V17C22 17.5304 21.7893 18.0391 21.4142 18.4142C21.0391 18.7893 20.5304 19 20 19H4C3.46957 19 2.96086 18.7893 2.58579 18.4142C2.21071 18.0391 2 17.5304 2 17Z"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        />
+      </svg>
+    ),
+  },
   {
     label: "Resume",
     href: "https://drive.google.com/file/d/1mOGXTQB39a7khsPETLnnNkf3TtilSRm7/view?usp=drive_link",
+    external: true,
     icon: (
       <svg
         width="24"
@@ -24,6 +54,9 @@ const footerLinks = [
       </svg>
     ),
   },
+];
+
+const socialLinks = [
   {
     label: "Linkedin",
     href: "https://www.linkedin.com/in/ariagorba",
@@ -56,7 +89,7 @@ const footerLinks = [
   },
   {
     label: "Behance",
-    href: "https://drive.google.com/file/d/1mOGXTQB39a7khsPETLnnNkf3TtilSRm7/view?usp=drive_link",
+    href: "https://www.behance.net/ariagorba",
     icon: (
       <svg
         width="24"
@@ -90,18 +123,26 @@ export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.container}>
-        <div className={styles.leftCol}>
-          <p className={styles.disclaimer}>
-            I built this portfolio website using a combination of AI and manual
-            judgements. Tools used: Figma, Claude, Antigravity, and Vercel.
-          </p>
-          <p className={styles.copyright}>
-            Version 1.3 &copy; 2026-2027 Aria Gorba
-          </p>
+        <div className={styles.col}>
+          <p className={styles.colHeading}>Credentials</p>
+          {credentialsLinks.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              className={styles.linkItem}
+              {...(item.external
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+            >
+              {item.icon}
+              <span>{item.label}</span>
+            </a>
+          ))}
         </div>
 
-        <div className={styles.rightCol}>
-          {footerLinks.map((item) => (
+        <div className={styles.col}>
+          <p className={styles.colHeading}>Links</p>
+          {socialLinks.map((item) => (
             <a
               key={item.label}
               href={item.href}
@@ -113,6 +154,15 @@ export default function Footer() {
               <span>{item.label}</span>
             </a>
           ))}
+        </div>
+
+        <div className={styles.infoCol}>
+          <p className={styles.copyright}>
+            Version 1.3 &copy; Aria Gorba, 2026-2027
+          </p>
+          <p className={styles.disclaimer}>
+            Designed in Figma, built with AI. Contents were written by myself.
+          </p>
         </div>
       </div>
     </footer>

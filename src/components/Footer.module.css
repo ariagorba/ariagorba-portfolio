@@ -2,26 +2,39 @@
   width: 100%;
   background-color: #e8e8e8;
   margin-top: 0;
-  padding: 3rem 1.5rem;
+  padding: 3rem 3rem 4.5rem 3rem;
   border-top: 1px solid #1a1a1a;
 }
 
 .container {
-  max-width: var(--max-content-width);
+  max-width: 1080px;
   margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: stretch;
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
   gap: 1.5rem;
+  align-items: start;
 }
 
-.leftCol {
-  flex: 1;
-  max-width: 600px;
+.col {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1.25rem;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.colHeading {
+  margin: 0;
+  font-family: var(--font-geist), "Geist", var(--font-body), sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #292c33;
+}
+
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
 .disclaimer {
@@ -29,7 +42,7 @@
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.5;
-  color: #484848;
+  color: #292c33;
   margin: 0;
 }
 
@@ -39,17 +52,7 @@
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.5;
-  color: #111114;
-}
-
-.rightCol {
-  flex: 1;
-  max-width: 600px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 1rem;
+  color: #292c33;
 }
 
 .linkItem {
@@ -60,7 +63,7 @@
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.5;
-  color: #111114;
+  color: #292c33;
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: opacity 0.2s ease;
@@ -72,41 +75,23 @@
 
 .linkIcon {
   flex-shrink: 0;
-  color: #000000;
+  color: #292c33;
 }
 
 @media (max-width: 767px) {
   .footer {
-    padding: 2.5rem 1.25rem;
+    padding: 2.5rem 1.25rem 3.5rem 1.25rem;
   }
 
   .container {
-    flex-direction: column;
-    gap: 1.75rem;
+    grid-template-columns: 1fr;
+    gap: 2rem;
   }
 
-  .leftCol {
-    max-width: 100%;
-    gap: 1.25rem;
-  }
-
-  .disclaimer {
-    font-size: 0.875rem;
-    line-height: 1.5;
-  }
-
-  .rightCol {
-    max-width: 100%;
-    width: 100%;
-    align-items: flex-start;
-    gap: 0.875rem;
-  }
-
-  .linkItem {
-    font-size: 0.875rem;
-  }
-
-  .copyright {
+  .disclaimer,
+  .linkItem,
+  .copyright,
+  .colHeading {
     font-size: 0.875rem;
   }
 }

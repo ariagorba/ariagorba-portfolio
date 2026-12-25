@@ -12,17 +12,17 @@
 .heroSection {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 2rem; /* 32px */
+  align-items: flex-start;
+  gap: 1.5rem; /* 24px */
   padding-top: 4rem; /* 64px */
   padding-bottom: 4rem; /* 64px */
   max-width: 1080px;
   margin: 0 auto;
-  text-align: center;
+  text-align: left;
 }
 
 .heroTitle {
-  font-family: var(--font-parkinsans), "Parkinsans", var(--font-heading), sans-serif;
+  font-family: var(--font-sora), "Sora", var(--font-heading), sans-serif;
   font-size: clamp(2.25rem, 1.5rem + 2.75vw, 4rem); /* 36px -> 64px */
   font-weight: 700;
   line-height: 1.125; /* 72px at 64px */
@@ -34,11 +34,11 @@
 }
 
 .heroBio {
-  font-family: var(--font-geist), "Geist", var(--font-body), sans-serif;
-  font-size: 1.25rem; /* 20px */
+  font-family: var(--font-sora), "Sora", var(--font-body), sans-serif;
+  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 3rem); /* 24px -> 48px */
   font-weight: 400;
-  line-height: 1.5; /* 30px */
-  color: #292c33;
+  line-height: 1.083; /* 52px at 48px */
+  color: #444955;
   max-width: 1080px;
   width: 100%;
   margin-bottom: 0;
@@ -46,9 +46,64 @@
 
 .heroAction {
   display: flex;
-  justify-content: center;
-  padding: 1rem 0; /* 16px */
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 1.5rem; /* 24px */
+  padding: 1.5rem 0; /* 24px */
   width: 100%;
+}
+
+.heroPrimaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem; /* 12px */
+  padding: 0.75rem 1.5rem; /* 12px 24px */
+  border-radius: 0;
+  background-color: #292c33;
+  border: 1px solid #766ba2;
+  font-family: var(--font-geist), "Geist", var(--font-body), sans-serif;
+  font-size: 1.25rem; /* 20px */
+  font-weight: 400;
+  line-height: 1.5; /* 30px */
+  color: #f8f7fc;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.heroPrimaryBtn:hover {
+  background-color: #1f2228;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(41, 44, 51, 0.2);
+}
+
+.heroSecondaryAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem; /* 4px */
+  font-family: var(--font-geist), "Geist", var(--font-body), sans-serif;
+  font-size: 1.25rem; /* 20px */
+  font-weight: 400;
+  line-height: 1.5; /* 30px */
+  color: #444955;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.heroSecondaryAction:hover {
+  opacity: 0.75;
+  transform: translateY(1px);
+}
+
+.heroSecondaryIconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  flex-shrink: 0;
 }
 
 .scrollMoreBtn {
@@ -153,22 +208,26 @@
   padding: 4rem 0; /* 64px */
 }
 
+.aboutHeadingWrap {
+  padding: 1rem 0; /* 16px */
+}
+
 .separator {
   width: 100%;
-  padding: 0.5rem 0; /* 8px */
+  padding: 0.75rem 0; /* 12px */
 }
 
 .separatorLine {
   border: none;
   height: 1px;
-  background-color: #b4b6bb;
+  background-color: #8f9299;
   width: 100%;
 }
 
 .aboutHeading {
-  font-family: var(--font-parkinsans), "Parkinsans", var(--font-heading), sans-serif;
+  font-family: var(--font-sora), "Sora", var(--font-heading), sans-serif;
   font-size: clamp(2rem, 1.5rem + 1.5vw, 3rem); /* 32px -> 48px */
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.083; /* 52px at 48px */
   color: #0e0f11;
   margin: 0;
@@ -177,7 +236,7 @@
 .aboutGrid {
   display: flex;
   align-items: flex-start;
-  gap: 1.5rem; /* 24px */
+  gap: 3rem; /* 48px */
   width: 100%;
 }
 
@@ -196,9 +255,9 @@
 }
 
 .aboutSubheading {
-  font-family: var(--font-parkinsans), "Parkinsans", var(--font-heading), sans-serif;
+  font-family: var(--font-sora), "Sora", var(--font-heading), sans-serif;
   font-size: 1.25rem; /* 20px */
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.2; /* 24px */
   color: #292c33;
   margin: 0;
@@ -218,17 +277,24 @@
 }
 
 .aboutImageWrap {
-  width: 360px;
+  width: 300px;
+  height: 200px;
   flex-shrink: 0;
-  border-radius: 4px;
+  background-color: #ececee;
+  border: 1px solid #000000;
+  box-shadow: 12px 12px 0 0 #000000;
+  border-radius: 0;
   overflow: hidden;
+  margin-bottom: 12px;
+  margin-right: 12px;
 }
 
 .aboutImage {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
   object-fit: cover;
+  object-position: center top;
 }
 
 .skillsList {
@@ -252,6 +318,33 @@
   padding: 0.5rem 0.75rem; /* 8px 12px */
 }
 
+.backToTopAction {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem 0; /* 16px */
+  width: 100%;
+}
+
+.backToTopBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem; /* 12px */
+  padding: 0.75rem 1.5rem; /* 12px 24px */
+  font-family: var(--font-geist), "Geist", var(--font-body), sans-serif;
+  font-size: 1.25rem; /* 20px */
+  font-weight: 400;
+  line-height: 1.5; /* 30px */
+  color: #444955;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.backToTopBtn:hover {
+  opacity: 0.75;
+  transform: translateY(-1px);
+}
+
 /* Mobile responsive styles */
 @media (max-width: 767px) {
   .contentWrapper {
@@ -269,6 +362,7 @@
     line-height: 1.5;
   }
 
+  .heroPrimaryBtn,
   .scrollMoreBtn {
     font-size: 1rem;
   }
