@@ -32,7 +32,7 @@ const credentialsLinks = [
   },
   {
     label: "Resume",
-    href: "https://drive.google.com/file/d/1mOGXTQB39a7khsPETLnnNkf3TtilSRm7/view?usp=drive_link",
+    href: "https://drive.google.com/file/d/10bj6u-NLHLP3hMAq1hjMBmUrHdskXyrz/view?usp=drive_link",
     external: true,
     icon: (
       <svg
